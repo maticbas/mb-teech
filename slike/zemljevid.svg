@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300"><rect width="420" height="300" rx="14" fill="#dfe7d9"/>
+<path d="M0 255 C110 235 220 275 420 245 V300 H0 z" fill="#b9d3ea"/>
+<rect x="230" y="30" width="80" height="60" rx="6" fill="#c9dcbf"/><path d="M0 60 C120 40 240 85 420 55" stroke="#ffffff" stroke-width="10" fill="none"/><path d="M0 150 C120 130 240 175 420 145" stroke="#ffffff" stroke-width="10" fill="none"/><path d="M0 230 C120 210 240 255 420 225" stroke="#ffffff" stroke-width="10" fill="none"/><path d="M90 0 C75 100 110 200 90 300" stroke="#ffffff" stroke-width="8" fill="none"/><path d="M210 0 C195 100 230 200 210 300" stroke="#ffffff" stroke-width="8" fill="none"/><path d="M330 0 C315 100 350 200 330 300" stroke="#ffffff" stroke-width="8" fill="none"/>
+<text x="18" y="290" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#1f3a5f">reka Drava</text>
+<g transform="translate(205 140)"><path d="M0 0 C-22 -26 -22 -48 0 -54 C22 -48 22 -26 0 0 z" fill="#f28c28"/><circle cx="0" cy="-36" r="8" fill="#ffffff"/></g>
+<rect x="225" y="96" width="92" height="26" rx="6" fill="#1f3a5f"/><text x="271" y="114" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">MB Tech</text></svg>
