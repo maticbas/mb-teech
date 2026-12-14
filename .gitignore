@@ -1,0 +1,28 @@
+# Pomožne datoteke, ki nastanejo pri prevajanju LaTeX dokumentov
+*.aux
+*.log
+*.toc
+*.out
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+
+# Sistemske datoteke (macOS, Windows)
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+desktop.ini
+
+# Nastavitve urejevalnika (VS Code)
+.vscode/
+*.code-workspace
+
+# Arhivi
+*.zip
