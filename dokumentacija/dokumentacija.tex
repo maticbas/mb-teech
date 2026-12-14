@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[slovene]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{url} % za povezave
+\usepackage{array} % poravnava besedila v tabelah
+
+\title{Dokumentacija spletne strani MB Tech\\[4pt] \large Naloga 7: Izdelava in objava spletne strani}
+\author{Luka Petrović \and Matic Bas \and Matic Peterlin}
+\date{december 2026}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Uvod}
+
+\emph{MB Tech} je izmišljena trgovina z računalniško opremo in servis iz Maribora. Na
+podlagi žičnih modelov in seznama funkcionalnosti iz prejšnje naloge smo izdelali
+spletno stran podjetja in jo objavili na GitHub Pages:
+
+\begin{center}
+\url{https://maticbas.github.io/mb-teech/}
+\end{center}
+
+Stran je sestavljena iz petih podstrani:
+
+\begin{itemize}
+\item \textbf{Domov} -- predstavitev trgovine, priljubljeni izdelki in storitve,
+\item \textbf{Izdelki} -- ponudba izdelkov s filtri po kategoriji in ceni,
+\item \textbf{Servis} -- obrazec za naročilo popravila, cenik storitev in sledenje popravilu,
+\item \textbf{O nas} -- vizija, ponudba in zgodovina podjetja,
+\item \textbf{Kontakt} -- kontaktni obrazec, naslov, telefon in delovni čas.
+\end{itemize}
+
+V razdelku \ref{tehnicni} opišemo tehnično zgradbo projekta, v razdelku \ref{navodila}
+pa uporabo strani z vidika obiskovalca.
+
+\section{Tehnični del}
+\label{tehnicni}
+
+\subsection{Struktura projekta}
+
+Vse datoteke so v GitHub repozitoriju \url{https://github.com/maticbas/mb-teech}.
+Spletna stran je v korenski mapi repozitorija, zato je začetna stran \texttt{index.html}.
+
+\begin{verbatim}
+mb-teech/
+|-- index.html            domača stran
+|-- izdelki.html          ponudba izdelkov
+|-- servis.html           naročilo popravila, cenik, sledenje
+|-- o-nas.html            predstavitev podjetja
+|-- kontakt.html          kontaktni obrazec in podatki
+|-- css/
+|   `-- style.css         skupno oblikovanje vseh strani
+|-- slike/                logotip, ikone, ilustracije in fotografije
+|-- dokumentacija/
+|   |-- dokumentacija.tex ta dokument (LaTeX)
+|   |-- dokumentacija.pdf prevedena dokumentacija
+|   `-- slike/            posnetki zaslona strani
+|-- .github/workflows/
+|   `-- objava-strani.yml samodejna objava na GitHub Pages
+|-- .gitignore            datoteke, ki ne sodijo v repozitorij
+|-- README.md             opis projekta in povezava do strani
+|-- FUNKCIONALNOSTI.md    seznam funkcionalnosti (prejšnja naloga)
+|-- wireframe/            žični modeli (prejšnja naloga)
+|-- pregled_obstojecih_resitev.tex, .pdf
+`-- bigbang.png, mimovrste.png, komponentko.png
+\end{verbatim}
+
+Zadnje štiri vrstice so datoteke iz prejšnje naloge: seznam funkcionalnosti, žični
+modeli in pregled obstoječih rešitev v LaTeXu s pripadajočimi slikami. Datoteka \texttt{.gitignore} iz repozitorija izključi pomožne
+datoteke, ki nastanejo pri prevajanju LaTeXa (npr. \texttt{.aux}, \texttt{.log},
+\texttt{.toc}), sistemske datoteke (\texttt{.DS\_Store}, \texttt{Thumbs.db}) in
+nastavitve urejevalnika (mapa \texttt{.vscode}).
+
+\subsection{Opis strani in povezave med njimi}
+
+Vse strani imajo enako \textbf{informacijsko vrstico} (dostava, diagnostika, telefon),
+\textbf{glavo} (logotip, iskalnik in košarica), \textbf{glavno navigacijo} s povezavami
+Domov, Izdelki, Servis, O nas in Kontakt ter enako \textbf{nogo} s podatki podjetja in
+povezavami. Trenutna stran je v navigaciji označena z modro črto. Klik na logotip vedno vrne na domačo stran. Dodatne povezave
+med stranmi povzema tabela \ref{tabela1}.
+
+% tabela povezav
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|>{\raggedright\arraybackslash}p{5.2cm}|l|}
+\hline
+\textbf{Stran} & \textbf{Element} & \textbf{Vodi na} \\
+\hline
+Domov & gumb \emph{Oglej si ponudbo}, povezava \emph{Vsi izdelki} & Izdelki \\
+Domov & gumb \emph{Naroči servis} & Servis \\
+Domov, Izdelki & gumb \emph{Povprašaj} na kartici izdelka & Kontakt \\
+O nas & gumb \emph{Pišite nam} & Kontakt \\
+vse strani & iskalnik v glavi & Izdelki \\
+vse strani & povezave v nogi & Izdelki, Servis, O nas, Kontakt \\
+\hline
+\end{tabular}
+\caption{Povezave med stranmi poleg glavne navigacije.}
+\label{tabela1}
+\end{table}
+
+Obrazci na straneh Servis in Kontakt podatke preverijo (obvezna polja, pravilen
+e-naslov) in po oddaji prikažejo potrditveno sporočilo. Ker je stran statična in
+nima strežnika, se podatki ne shranijo in ne pošljejo; potrditev je prikazana s
+CSS izbirnikom \texttt{:target}.
+
+\subsection{Uporabljene tehnologije in orodja}
+
+\begin{itemize}
+\item \textbf{HTML5} -- vsebina in zgradba strani (glava, navigacija, razdelki, obrazci, noga),
+\item \textbf{CSS3} -- oblikovanje v ločeni datoteki \texttt{css/style.css}; postavitev s
+      Flexbox in Grid ter prilagoditev za telefone z medijskimi poizvedbami,
+\item \textbf{SVG in JPG} -- logotip, ikone in ilustracije, ki smo jih izdelali sami, ter fotografije izdelkov; če fotografije ni, se prikaže nadomestna ilustracija,
+\item \textbf{Git} (ukazna vrstica) -- vsak član je delal na svoji veji, spremembe smo združili v vejo \texttt{main},
+\item \textbf{GitHub} -- skupni repozitorij skupine,
+\item \textbf{GitHub Actions in GitHub Pages} -- samodejna gradnja in objava strani,
+\item \textbf{Visual Studio Code} -- urejevalnik kode in terminal za Git ukaze,
+\item \textbf{LaTeX} -- priprava te dokumentacije.
+\end{itemize}
+
+\subsection{Samodejna objava na GitHub Pages}
+
+Objavo izvaja GitHub Action v datoteki \texttt{.github/workflows/objava-strani.yml}
+\cite{gh-pages}. Zažene se ob vsakem \texttt{git push} na vejo \texttt{main}, ki
+spremeni datoteke HTML, CSS ali slike, in izvede naslednje korake:
+
+\begin{enumerate}
+\item prenese kodo iz repozitorija,
+\item nastavi GitHub Pages,
+\item \emph{zgradi} stran: datoteke HTML ter mapi \texttt{css} in \texttt{slike} skopira v mapo \texttt{\_site},
+\item mapo \texttt{\_site} naloži kot artefakt in jo objavi na GitHub Pages \cite{deploy-pages}.
+\end{enumerate}
+
+Potek objave lahko spremljamo v zavihku \emph{Actions} v repozitoriju. Po uspešnem
+zagonu je sprememba v nekaj minutah vidna na objavljeni strani.
+
+\subsection{Prenos projekta in odpiranje strani na svojem računalniku}
+
+Za odpiranje strani ne potrebujemo strežnika, dovolj je spletni brskalnik.
+
+\begin{enumerate}
+\item Namestimo Git in v terminalu (Git Bash na Windows, Terminal na macOS) prenesemo repozitorij:
+\begin{verbatim}
+git clone https://github.com/maticbas/mb-teech.git
+cd mb-teech
+\end{verbatim}
+\item Datoteko \texttt{index.html} odpremo v brskalniku z dvojnim klikom. V terminalu
+      jo odpremo z ukazom \texttt{open index.html} (macOS) ali \texttt{start index.html} (Windows).
+\item Za urejanje mapo \texttt{mb-teech} odpremo v Visual Studio Code (\emph{File} $\rightarrow$ \emph{Open Folder}).
+\end{enumerate}
+
+\section{Navodila za uporabo}
+\label{navodila}
+
+Obiskovalec se po strani premika z glavno navigacijo pod glavo strani, ki je na vseh
+straneh enaka. Na telefonu se elementi postavijo eden pod drugega, navigacija pa se
+razporedi v več vrstic (slika \ref{slika7}).
+
+\subsection{Domov}
+
+Domača stran (slika \ref{slika1}) na vrhu izpostavi novi MacBook Air s ceno. Z gumbom
+\emph{Oglej si ponudbo} obiskovalec odpre stran z izdelki, z gumbom \emph{Naroči
+servis} pa obrazec za popravilo. Sledijo vrstica znamk v ponudbi, razdelek
+\emph{Priljubljeni izdelki} s štirimi izdelki (MacBook Air, MacBook Pro, iPhone 17 in
+iPhone 18 Pro) z oznakami popustov, razdelek \emph{Zakaj kupiti pri nas} in \emph{Naše
+storitve} s povezavami na cenik, povpraševanje in stran O nas. Z gumbom
+\emph{Povprašaj} na kartici izdelka obiskovalec odpre kontaktni obrazec.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.62\textwidth]{slike/index.png}
+\caption{Domača stran (\texttt{index.html}).}
+\label{slika1}
+\end{figure}
+
+\subsection{Izdelki}
+
+Na strani Izdelki (slika \ref{slika2}) obiskovalec pregleda celotno ponudbo. Na levi
+strani lahko izbere kategorijo, znamko in cenovni razred ter klikne \emph{Uporabi filtre}, nad
+seznamom pa izbere razvrščanje. Vsak izdelek ima sliko, kategorijo, kratek opis, ceno
+in gumb \emph{Povprašaj}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.62\textwidth]{slike/izdelki.png}
+\caption{Stran z izdelki (\texttt{izdelki.html}).}
+\label{slika2}
+\end{figure}
+
+\subsection{Servis}
+
+Na strani Servis (slika \ref{slika3}) obiskovalec naroči popravilo (npr. MacBooka ali iPhona): vpiše ime, e-naslov,
+telefon, izbere vrsto naprave, opiše težavo, izbere datum prevzema, potrdi pogoje in
+klikne \emph{Pošlji naročilo}. Po oddaji se nad obrazcem prikaže potrditev s številko
+servisnega naloga (slika \ref{slika6}). Na desni je cenik storitev, pod njim pa polje
+\emph{Sledi popravilu}, kamor obiskovalec vpiše številko naloga in klikne \emph{Preveri
+stanje}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.62\textwidth]{slike/servis.png}
+\caption{Stran Servis z obrazcem, cenikom in sledenjem popravilu (\texttt{servis.html}).}
+\label{slika3}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.62\textwidth]{slike/servis-potrditev.png}
+\caption{Potrditev po oddaji naročila popravila.}
+\label{slika6}
+\end{figure}
+
+\subsection{O nas}
+
+Stran O nas (slika \ref{slika4}) predstavi vizijo podjetja, ponudbo in zgodovino na
+časovnici ter nekaj ključnih številk. Z gumbom \emph{Pišite nam} obiskovalec odpre
+stran Kontakt.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.62\textwidth]{slike/o-nas.png}
+\caption{Stran O nas (\texttt{o-nas.html}).}
+\label{slika4}
+\end{figure}
+
+\subsection{Kontakt}
+
+Na strani Kontakt (slika \ref{slika5}) obiskovalec vpiše ime, e-naslov, izbere zadevo,
+napiše sporočilo in klikne \emph{Pošlji sporočilo}. Na desni so zemljevid z lokacijo
+trgovine, naslov, telefon, e-naslov in delovni čas.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.62\textwidth]{slike/kontakt.png}
+\caption{Stran Kontakt (\texttt{kontakt.html}).}
+\label{slika5}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.32\textwidth]{slike/index-telefon.png}
+\caption{Domača stran na telefonu.}
+\label{slika7}
+\end{figure}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{gh-pages} GitHub Docs, Using custom workflows with GitHub Pages, \url{https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages}, dostopano 14.~12.~2026.
+\bibitem{deploy-pages} GitHub, actions/deploy-pages, \url{https://github.com/actions/deploy-pages}, dostopano 14.~12.~2026.
+\end{thebibliography}
+
+\end{document}
