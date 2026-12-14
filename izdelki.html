@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ponudba prenosnikov, računalnikov, telefonov in dodatne opreme v trgovini MB Tech.">
+  <title>Izdelki | MB Tech</title>
+  <link rel="icon" href="slike/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- zgornja informacijska vrstica -->
+  <div class="info-vrstica">
+    <div class="info-vsebina">
+      <span>Brezplačna dostava za nakupe nad 50 €</span>
+      <span>Diagnostika v 24 urah</span>
+      <span>Pokličite nas: 02 123 45 67</span>
+    </div>
+  </div>
+
+  <!-- glava strani -->
+  <header class="glava">
+    <div class="glava-vsebina">
+      <a class="logotip" href="index.html">
+        <img src="slike/logo.svg" alt="Logotip MB Tech">
+        <span>MB <strong>Tech</strong></span>
+      </a>
+      <form class="iskalnik" action="izdelki.html" method="get">
+        <input type="search" name="isci" placeholder="Išči izdelke ..." aria-label="Iskanje izdelkov">
+        <button type="submit">Išči</button>
+      </form>
+      <span class="kosarica">Košarica (0)</span>
+    </div>
+  </header>
+
+  <!-- glavna navigacija -->
+  <nav class="navigacija" aria-label="Glavna navigacija">
+    <ul>
+      <li><a href="index.html">Domov</a></li>
+      <li><a href="izdelki.html" class="aktivno" aria-current="page">Izdelki</a></li>
+      <li><a href="servis.html">Servis</a></li>
+      <li><a href="o-nas.html">O nas</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <p class="drobtine"><a href="index.html">Domov</a> › Izdelki</p>
+    <h1>Izdelki</h1>
+    <p class="uvodno-besedilo">Prenosniki, telefoni in oprema, ki jih imamo na zalogi v trgovini. Za izdelek, ki ga ni na
+      seznamu, nam pišite – naročimo ga v nekaj dneh.</p>
+
+    <div class="izdelki-postavitev">
+      <!-- filtri -->
+      <aside class="filtri">
+        <h2>Filtri</h2>
+        <form action="izdelki.html" method="get">
+          <fieldset>
+            <legend>Kategorija</legend>
+            <label><input type="checkbox" name="kategorija" value="prenosniki"> Prenosniki</label>
+            <label><input type="checkbox" name="kategorija" value="telefoni"> Telefoni</label>
+            <label><input type="checkbox" name="kategorija" value="oprema"> Dodatna oprema</label>
+          </fieldset>
+          <fieldset>
+            <legend>Znamka</legend>
+            <label><input type="checkbox" name="znamka" value="apple"> Apple</label>
+            <label><input type="checkbox" name="znamka" value="samsung"> Samsung</label>
+            <label><input type="checkbox" name="znamka" value="lenovo"> Lenovo</label>
+          </fieldset>
+          <fieldset>
+            <legend>Cena</legend>
+            <label><input type="radio" name="cena" value="do-300"> do 300 €</label>
+            <label><input type="radio" name="cena" value="300-1000"> 300 € – 1.000 €</label>
+            <label><input type="radio" name="cena" value="nad-1000"> nad 1.000 €</label>
+          </fieldset>
+          <button class="gumb gumb-glavni gumb-majhen" type="submit">Uporabi filtre</button>
+        </form>
+      </aside>
+
+      <!-- seznam izdelkov -->
+      <section>
+        <div class="vrstica-nad-izdelki">
+          <span>Prikazanih 6 izdelkov</span>
+          <label>Razvrsti:
+            <select name="razvrsti" aria-label="Razvrsti izdelke">
+              <option>najnižja cena</option>
+              <option>najvišja cena</option>
+              <option>priljubljenost</option>
+            </select>
+          </label>
+        </div>
+        <div class="kartice">
+        <article class="kartica">
+          <span class="popust">−50 €</span>
+          <img src="slike/macbook-air.jpg" alt="Apple MacBook Air 13 palcev" onerror="this.onerror=null;this.src='slike/prenosnik.svg'">
+          <span class="oznaka">Prenosniki</span>
+          <h3>Apple MacBook Air 13″ (M5)</h3>
+          <p>Čip M5, zaslon 13,6″ Liquid Retina in 512 GB SSD. Tanek in lahek – idealen za študij.</p>
+          <div class="cena">1.249,00 € <s>1.299,00 €</s></div>
+          <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
+        </article>
+        <article class="kartica">
+          <img src="slike/macbook-pro.jpg" alt="Apple MacBook Pro 14 palcev" onerror="this.onerror=null;this.src='slike/prenosnik.svg'">
+          <span class="oznaka">Prenosniki</span>
+          <h3>Apple MacBook Pro 14″ (M5)</h3>
+          <p>Čip M5, zaslon 14,2″ Liquid Retina XDR in 512 GB SSD za zahtevnejše delo.</p>
+          <div class="cena">1.899,00 €</div>
+          <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
+        </article>
+        <article class="kartica">
+          <img src="slike/iphone-17.jpg" alt="Apple iPhone 17" onerror="this.onerror=null;this.src='slike/telefon.svg'">
+          <span class="oznaka">Telefoni</span>
+          <h3>Apple iPhone 17, 256 GB</h3>
+          <p>Čip A19 in 6,3-palčni zaslon. Najboljše razmerje med ceno in zmogljivostjo.</p>
+          <div class="cena">979,00 €</div>
+          <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
+        </article>
+        <article class="kartica">
+          <span class="popust">Novo</span>
+          <img src="slike/iphone-18-pro.jpg" alt="Apple iPhone 18 Pro" onerror="this.onerror=null;this.src='slike/telefon.svg'">
+          <span class="oznaka">Telefoni</span>
+          <h3>Apple iPhone 18 Pro, 256 GB</h3>
+          <p>Čip A20 Pro in trojna kamera za fotografije in video v profesionalni kakovosti.</p>
+          <div class="cena">1.379,00 €</div>
+          <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
+        </article>
+        <article class="kartica">
+          <span class="popust">−10 %</span>
+          <img src="slike/airpods-pro.jpg" alt="Apple AirPods Pro" onerror="this.onerror=null;this.src='slike/slusalke.svg'">
+          <span class="oznaka">Dodatna oprema</span>
+          <h3>Apple AirPods Pro</h3>
+          <p>Brezžične slušalke z aktivnim odpravljanjem šumov in polnilno škatlico USB-C.</p>
+          <div class="cena">249,00 € <s>279,00 €</s></div>
+          <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
+        </article>
+        <article class="kartica">
+          <img src="slike/magic-keyboard.jpg" alt="Apple Magic Keyboard" onerror="this.onerror=null;this.src='slike/tipkovnica.svg'">
+          <span class="oznaka">Dodatna oprema</span>
+          <h3>Apple Magic Keyboard</h3>
+          <p>Brezžična tipkovnica s slovensko razporeditvijo in polnjenjem prek USB-C.</p>
+          <div class="cena">109,00 €</div>
+          <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
+        </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- noga strani -->
+  <footer class="noga">
+    <div class="noga-vsebina">
+      <div>
+        <h3>MB Tech d.o.o.</h3>
+        <p>Tehnološka ulica 1, 2000 Maribor</p>
+        <p>Telefon: 02 123 45 67</p>
+        <p>E-pošta: info@mb-tech.si</p>
+      </div>
+      <div>
+        <h3>Delovni čas</h3>
+        <p>Pon–Pet: 8.00–19.00</p>
+        <p>Sob: 8.00–13.00</p>
+        <p>Ned in prazniki: zaprto</p>
+      </div>
+      <div>
+        <h3>Povezave</h3>
+        <p><a href="izdelki.html">Izdelki</a></p>
+        <p><a href="servis.html">Servis in cenik</a></p>
+        <p><a href="o-nas.html">O nas</a></p>
+        <p><a href="kontakt.html">Kontakt</a></p>
+      </div>
+      <div>
+        <h3>O projektu</h3>
+        <p>Spletna stran je šolski projekt pri predmetu Informatika in tehnologije komuniciranja (UM FERI).</p>
+      </div>
+    </div>
+    <p class="noga-spodaj">© 2026 MB Tech · Podjetje MB Tech je izmišljeno za namen šolskega projekta.</p>
+  </footer>
+
+</body>
+</html>
