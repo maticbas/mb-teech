@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Naročilo popravila, cenik servisnih storitev in sledenje popravilu v MB Tech.">
+  <title>Servis | MB Tech</title>
+  <link rel="icon" href="slike/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- zgornja informacijska vrstica -->
+  <div class="info-vrstica">
+    <div class="info-vsebina">
+      <span>Brezplačna dostava za nakupe nad 50 €</span>
+      <span>Diagnostika v 24 urah</span>
+      <span>Pokličite nas: 02 123 45 67</span>
+    </div>
+  </div>
+
+  <!-- glava strani -->
+  <header class="glava">
+    <div class="glava-vsebina">
+      <a class="logotip" href="index.html">
+        <img src="slike/logo.svg" alt="Logotip MB Tech">
+        <span>MB <strong>Tech</strong></span>
+      </a>
+      <form class="iskalnik" action="izdelki.html" method="get">
+        <input type="search" name="isci" placeholder="Išči izdelke ..." aria-label="Iskanje izdelkov">
+        <button type="submit">Išči</button>
+      </form>
+      <span class="kosarica">Košarica (0)</span>
+    </div>
+  </header>
+
+  <!-- glavna navigacija -->
+  <nav class="navigacija" aria-label="Glavna navigacija">
+    <ul>
+      <li><a href="index.html">Domov</a></li>
+      <li><a href="izdelki.html">Izdelki</a></li>
+      <li><a href="servis.html" class="aktivno" aria-current="page">Servis</a></li>
+      <li><a href="o-nas.html">O nas</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <p class="drobtine"><a href="index.html">Domov</a> › Servis</p>
+    <h1>Servis in popravila</h1>
+    <p class="uvodno-besedilo">Napravo lahko prinesete v trgovino ali popravilo naročite spodaj. Po prejemu naročila
+      vam pošljemo številko servisnega naloga, s katero lahko spremljate stanje popravila.</p>
+
+    <div class="dva-stolpca">
+      <!-- obrazec za naročilo popravila -->
+      <section class="okvir">
+        <div class="obvestilo" id="poslano">
+          <strong>Hvala, vaše naročilo smo prejeli.</strong><br>
+          Številka servisnega naloga: <strong>MB-2026-0142</strong>. Potrditev smo poslali na vaš e-naslov.
+        </div>
+        <h2>Naroči popravilo</h2>
+        <form class="obrazec" action="servis.html#poslano" method="get">
+          <label for="ime">Ime in priimek</label>
+          <input type="text" id="ime" name="ime" required>
+
+          <div class="polji-v-vrsti">
+            <div>
+              <label for="eposta">E-pošta</label>
+              <input type="email" id="eposta" name="eposta" placeholder="ime@primer.si" required>
+            </div>
+            <div>
+              <label for="telefon">Telefon</label>
+              <input type="tel" id="telefon" name="telefon" placeholder="040 123 456">
+            </div>
+          </div>
+
+          <label for="naprava">Vrsta naprave</label>
+          <select id="naprava" name="naprava">
+            <option>MacBook</option>
+            <option>iPhone</option>
+            <option>Prenosnik drugega proizvajalca</option>
+            <option>Namizni računalnik</option>
+            <option>Tablica</option>
+            <option>Drugo</option>
+          </select>
+
+          <label for="opis">Opis težave</label>
+          <textarea id="opis" name="opis" placeholder="Opišite, kaj ne deluje in od kdaj ..." required></textarea>
+
+          <label for="datum">Želeni datum prevzema naprave</label>
+          <input type="date" id="datum" name="datum">
+
+          <label class="potrditev"><input type="checkbox" name="pogoji" required> Strinjam se s pogoji servisa</label>
+
+          <button class="gumb gumb-glavni" type="submit">Pošlji naročilo</button>
+        </form>
+      </section>
+
+      <div class="desni-stolpec">
+        <!-- cenik -->
+        <section class="okvir">
+          <h2>Cenik storitev</h2>
+          <table class="cenik">
+            <tr><th>Storitev</th><th>Cena</th></tr>
+            <tr><td>Diagnostika (brezplačna ob popravilu)</td><td>20 €</td></tr>
+            <tr><td>Menjava baterije – iPhone</td><td>od 89 €</td></tr>
+            <tr><td>Menjava zaslona – iPhone</td><td>od 149 €</td></tr>
+            <tr><td>Menjava baterije – MacBook</td><td>od 179 €</td></tr>
+            <tr><td>Čiščenje in nova termalna pasta</td><td>39 €</td></tr>
+            <tr><td>Odstranjevanje virusov</td><td>35 €</td></tr>
+            <tr><td>Sestava računalnika po meri</td><td>30 €</td></tr>
+          </table>
+          <p class="drobtine">Cene vključujejo DDV. Nadomestne dele zaračunamo posebej.</p>
+        </section>
+
+        <!-- sledenje popravilu -->
+        <section class="okvir">
+          <div class="obvestilo" id="stanje">
+            Nalog <strong>MB-2026-0142</strong>: <strong>v popravilu</strong>.
+            Predviden zaključek v 2 delovnih dneh.
+          </div>
+          <h2>Sledi popravilu</h2>
+          <form class="obrazec" action="servis.html#stanje" method="get">
+            <label for="nalog">Številka servisnega naloga</label>
+            <input type="text" id="nalog" name="nalog" placeholder="npr. MB-2026-0142" required>
+            <button class="gumb gumb-glavni" type="submit">Preveri stanje</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- noga strani -->
+  <footer class="noga">
+    <div class="noga-vsebina">
+      <div>
+        <h3>MB Tech d.o.o.</h3>
+        <p>Tehnološka ulica 1, 2000 Maribor</p>
+        <p>Telefon: 02 123 45 67</p>
+        <p>E-pošta: info@mb-tech.si</p>
+      </div>
+      <div>
+        <h3>Delovni čas</h3>
+        <p>Pon–Pet: 8.00–19.00</p>
+        <p>Sob: 8.00–13.00</p>
+        <p>Ned in prazniki: zaprto</p>
+      </div>
+      <div>
+        <h3>Povezave</h3>
+        <p><a href="izdelki.html">Izdelki</a></p>
+        <p><a href="servis.html">Servis in cenik</a></p>
+        <p><a href="o-nas.html">O nas</a></p>
+        <p><a href="kontakt.html">Kontakt</a></p>
+      </div>
+      <div>
+        <h3>O projektu</h3>
+        <p>Spletna stran je šolski projekt pri predmetu Informatika in tehnologije komuniciranja (UM FERI).</p>
+      </div>
+    </div>
+    <p class="noga-spodaj">© 2026 MB Tech · Podjetje MB Tech je izmišljeno za namen šolskega projekta.</p>
+  </footer>
+
+</body>
+</html>
