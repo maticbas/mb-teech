@@ -1,0 +1,51 @@
+# Samodejna objava spletne strani MB Tech na GitHub Pages.
+# Zažene se ob vsaki spremembi HTML, CSS ali slik na veji main.
+name: Objava na GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "**.html"
+      - "css/**"
+      - "slike/**"
+      - ".github/workflows/objava-strani.yml"
+  # omogoča tudi ročni zagon v zavihku Actions
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  objava:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Prenos kode iz repozitorija
+        uses: actions/checkout@v4
+
+      - name: Nastavitev GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Gradnja strani (kopiranje datotek spletne strani v mapo _site)
+        run: |
+          mkdir _site
+          cp *.html _site/
+          cp -r css slike _site/
+
+      - name: Nalaganje zgrajene strani
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Objava na GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
