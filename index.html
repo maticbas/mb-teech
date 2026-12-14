@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MB Tech – trgovina z računalniško opremo in servis v Mariboru.">
+  <title>Domov | MB Tech</title>
+  <link rel="icon" href="slike/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- glava strani -->
+  <header class="glava">
+    <div class="glava-vsebina">
+      <a class="logotip" href="index.html">
+        <img src="slike/logo.svg" alt="Logotip MB Tech">
+        MB Tech
+      </a>
+      <form class="iskalnik" action="izdelki.html" method="get">
+        <input type="search" name="isci" placeholder="Išči izdelke ..." aria-label="Iskanje izdelkov">
+        <button type="submit">Išči</button>
+      </form>
+      <span class="kosarica">Košarica (0)</span>
+    </div>
+  </header>
+
+  <!-- glavna navigacija -->
+  <nav class="navigacija" aria-label="Glavna navigacija">
+    <ul>
+      <li><a href="index.html" class="aktivno" aria-current="page">Domov</a></li>
+      <li><a href="izdelki.html">Izdelki</a></li>
+      <li><a href="servis.html">Servis</a></li>
+      <li><a href="o-nas.html">O nas</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- uvodni del -->
+    <section class="uvod">
+      <img src="slike/trgovina.svg" alt="Ilustracija prenosnika, računalnika in orodja za popravila">
+      <div>
+        <h1>Računalniška oprema in servis v Mariboru</h1>
+        <p>V MB Tech na enem mestu kupite nov prenosnik, računalnik ali telefon, popravite staro
+          napravo in dobite iskren nasvet – brez dolgega čakanja in brez skritih stroškov.</p>
+        <div class="uvod-gumbi">
+          <a class="gumb gumb-glavni" href="izdelki.html">Oglej si izdelke</a>
+          <a class="gumb" href="servis.html">Naroči servis</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- priljubljeni izdelki -->
+    <section class="razdelek">
+      <h2>Priljubljeni izdelki</h2>
+      <div class="kartice">
+        <article class="kartica">
+          <img src="slike/prenosnik.svg" alt="Prenosni računalnik">
+          <span class="oznaka">Prenosniki</span>
+          <h3>Prenosnik 15,6" za študente</h3>
+          <p>Procesor Intel Core i5, 16 GB RAM in 512 GB SSD. Lahek in dovolj zmogljiv za predavanja in seminarske naloge.</p>
+          <div class="cena">699,00 €</div>
+          <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
+        </article>
+        <article class="kartica">
+          <img src="slike/racunalnik.svg" alt="Namizni računalnik">
+          <span class="oznaka">Računalniki</span>
+          <h3>Računalnik MB Tech po meri</h3>
+          <p>Sestavimo ga v naši delavnici glede na namen: igre, montaža videa ali pisarniško delo.</p>
+          <div class="cena">od 899,00 €</div>
+          <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
+        </article>
+        <article class="kartica">
+          <img src="slike/telefon.svg" alt="Pametni telefon">
+          <span class="oznaka">Telefoni</span>
+          <h3>Pametni telefon 128 GB</h3>
+          <p>Zaslon 6,5", dvojna kamera in baterija, ki zdrži cel dan.</p>
+          <div class="cena">329,00 €</div>
+          <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
+        </article>
+        <article class="kartica">
+          <img src="slike/monitor.svg" alt="Računalniški monitor">
+          <span class="oznaka">Dodatna oprema</span>
+          <h3>Monitor 27" QHD</h3>
+          <p>Ostra slika za delo in igre, nastavljiva višina in priključek USB-C.</p>
+          <div class="cena">249,00 €</div>
+          <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
+        </article>
+      </div>
+      <p><a href="izdelki.html">Vsi izdelki →</a></p>
+    </section>
+
+    <!-- storitve -->
+    <section class="razdelek">
+      <h2>Naše storitve</h2>
+      <div class="storitve">
+        <article class="storitev">
+          <img src="slike/ikona-popravila.svg" alt="">
+          <h3>Popravila</h3>
+          <p>Menjava zaslonov in baterij, čiščenje in odstranjevanje virusov. Diagnostiko opravimo v 24 urah.</p>
+        </article>
+        <article class="storitev">
+          <img src="slike/ikona-sestava.svg" alt="">
+          <h3>Sestava po meri</h3>
+          <p>Povejte nam, za kaj boste računalnik uporabljali, in sestavili ga bomo v okviru vašega proračuna.</p>
+        </article>
+        <article class="storitev">
+          <img src="slike/ikona-svetovanje.svg" alt="">
+          <h3>Svetovanje</h3>
+          <p>Pomagamo pri izbiri opreme za študij, domačo pisarno ali podjetje – osebno ali po telefonu.</p>
+        </article>
+      </div>
+      <p><a class="gumb gumb-glavni" href="servis.html">Naroči servis</a></p>
+    </section>
+  </main>
+
+  <!-- noga strani -->
+  <footer class="noga">
+    <div class="noga-vsebina">
+      <div>
+        <h3>MB Tech d.o.o.</h3>
+        <p>Tehnološka ulica 1, 2000 Maribor</p>
+        <p>Telefon: 02 123 45 67</p>
+        <p>E-pošta: info@mb-tech.si</p>
+      </div>
+      <div>
+        <h3>Delovni čas</h3>
+        <p>Pon–Pet: 8.00–19.00</p>
+        <p>Sob: 8.00–13.00</p>
+        <p>Ned in prazniki: zaprto</p>
+      </div>
+      <div>
+        <h3>Povezave</h3>
+        <p><a href="izdelki.html">Izdelki</a></p>
+        <p><a href="servis.html">Servis in cenik</a></p>
+        <p><a href="o-nas.html">O nas</a></p>
+        <p><a href="kontakt.html">Kontakt</a></p>
+      </div>
+      <div>
+        <h3>O projektu</h3>
+        <p>Spletna stran je šolski projekt pri predmetu Informatika in tehnologije komuniciranja (UM FERI).</p>
+      </div>
+    </div>
+    <p class="noga-spodaj">© 2026 MB Tech · Podjetje MB Tech je izmišljeno za namen šolskega projekta.</p>
+  </footer>
+
+</body>
+</html>
