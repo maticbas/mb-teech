@@ -3,14 +3,15 @@
    ========================================================= */
 
 :root {
-  --temna: #14263f;      /* noga, poudarjeno besedilo */
-  --primarna: #1f3a5f;   /* navigacija, naslovi */
-  --poudarek: #f28c28;   /* glavni gumbi */
-  --svetla: #f4f6f9;     /* ozadje razdelkov */
-  --rob: #d8dee6;
-  --besedilo: #1e2733;
-  --siva: #5f6b7a;
-  --radij: 10px;
+  --crna: #111418;        /* glava, noga, naslovi */
+  --modra: #0a66c2;       /* povezave, glavni gumbi */
+  --modra-temna: #084e96;
+  --rdeca: #d7263d;       /* popusti */
+  --ozadje: #f5f6f8;      /* ozadje razdelkov in slik */
+  --rob: #e1e4e8;
+  --besedilo: #1f2328;
+  --siva: #5c6670;
+  --radij: 6px;
 }
 
 * {
@@ -19,10 +20,11 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--besedilo);
   background: #ffffff;
-  line-height: 1.55;
+  line-height: 1.5;
+  font-size: 16px;
 }
 
 img {
@@ -31,12 +33,38 @@ img {
 }
 
 a {
-  color: var(--primarna);
+  color: var(--modra);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }
 
 h1, h2, h3 {
-  color: var(--primarna);
-  line-height: 1.25;
+  color: var(--crna);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+/* ---------- informacijska vrstica ---------- */
+.info-vrstica {
+  background: var(--crna);
+  color: #c9d1d9;
+  font-size: 0.85rem;
+}
+
+.info-vsebina {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 7px 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 /* ---------- glava ---------- */
@@ -46,109 +74,120 @@ h1, h2, h3 {
 }
 
 .glava-vsebina {
-  max-width: 1100px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 14px 20px;
+  padding: 16px 20px;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
 }
 
 .logotip {
   display: flex;
   align-items: center;
   gap: 10px;
+  color: var(--crna);
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+}
+
+.logotip:hover {
   text-decoration: none;
-  color: var(--primarna);
-  font-size: 1.4rem;
-  font-weight: 700;
 }
 
 .logotip img {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
 }
 
 .iskalnik {
   flex: 1;
   display: flex;
-  max-width: 480px;
+  max-width: 560px;
 }
 
 .iskalnik input {
   flex: 1;
-  padding: 10px 12px;
-  border: 1px solid var(--rob);
+  padding: 11px 14px;
+  border: 1px solid #c4cad1;
+  border-right: none;
   border-radius: var(--radij) 0 0 var(--radij);
   font-size: 1rem;
 }
 
 .iskalnik button {
-  padding: 10px 16px;
+  padding: 11px 20px;
   border: none;
   border-radius: 0 var(--radij) var(--radij) 0;
-  background: var(--primarna);
+  background: var(--modra);
   color: #ffffff;
   font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .kosarica {
   margin-left: auto;
-  padding: 9px 14px;
-  border: 1px solid var(--rob);
-  border-radius: var(--radij);
-  color: var(--primarna);
   font-weight: 600;
+  color: var(--crna);
   white-space: nowrap;
 }
 
 /* ---------- navigacija ---------- */
 .navigacija {
-  background: var(--primarna);
+  background: #ffffff;
+  border-bottom: 1px solid var(--rob);
 }
 
 .navigacija ul {
-  max-width: 1100px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 0 20px;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 8px;
 }
 
 .navigacija a {
   display: block;
-  padding: 14px 18px;
-  color: #ffffff;
-  text-decoration: none;
+  padding: 13px 14px;
+  color: var(--besedilo);
   font-weight: 600;
+  border-bottom: 3px solid transparent;
 }
 
 .navigacija a:hover {
-  background: rgba(255, 255, 255, 0.12);
+  color: var(--modra);
+  text-decoration: none;
 }
 
 .navigacija a.aktivno {
-  background: var(--poudarek);
+  color: var(--modra);
+  border-bottom-color: var(--modra);
 }
 
 /* ---------- vsebina ---------- */
 main {
-  max-width: 1100px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 28px 20px 48px;
+  padding: 28px 20px 56px;
 }
 
 .drobtine {
   color: var(--siva);
-  font-size: 0.9rem;
-  margin: 0 0 6px;
+  font-size: 0.88rem;
+  margin: 0 0 4px;
 }
 
 .razdelek {
-  margin-top: 44px;
+  margin-top: 48px;
+}
+
+.naslov-vrstica {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
 }
 
 .uvodno-besedilo {
@@ -159,50 +198,75 @@ main {
 /* ---------- gumbi ---------- */
 .gumb {
   display: inline-block;
-  padding: 12px 22px;
+  padding: 11px 22px;
   border-radius: var(--radij);
-  border: 2px solid var(--primarna);
+  border: 1px solid #c4cad1;
   background: #ffffff;
-  color: var(--primarna);
-  font-weight: 700;
+  color: var(--crna);
+  font-weight: 600;
   font-size: 1rem;
-  text-decoration: none;
   cursor: pointer;
+  text-align: center;
 }
 
 .gumb:hover {
-  background: var(--svetla);
+  border-color: var(--crna);
+  text-decoration: none;
 }
 
 .gumb-glavni {
-  background: var(--poudarek);
-  border-color: var(--poudarek);
+  background: var(--modra);
+  border-color: var(--modra);
   color: #ffffff;
 }
 
 .gumb-glavni:hover {
-  background: #d9761a;
+  background: var(--modra-temna);
+  border-color: var(--modra-temna);
 }
 
 .gumb-majhen {
   padding: 8px 14px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
 /* ---------- domača stran ---------- */
 .uvod {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 36px;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
   align-items: center;
-  padding: 24px;
-  background: var(--svetla);
-  border-radius: 16px;
+  padding: 40px;
+  background: var(--ozadje);
+  border-radius: 12px;
+}
+
+.uvod img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+.nadnaslov {
+  margin: 0;
+  color: var(--rdeca);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
 }
 
 .uvod h1 {
-  font-size: 2.2rem;
-  margin: 0 0 12px;
+  font-size: 2.4rem;
+  margin: 8px 0 14px;
+}
+
+.uvod-cena {
+  font-size: 1.15rem;
+}
+
+.uvod-cena strong {
+  font-size: 1.6rem;
 }
 
 .uvod-gumbi {
@@ -212,14 +276,52 @@ main {
   margin-top: 20px;
 }
 
+.znamke {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 18px 10px;
+  border-top: 1px solid var(--rob);
+  border-bottom: 1px solid var(--rob);
+  color: #8a939c;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.prednosti {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.prednost {
+  border: 1px solid var(--rob);
+  border-radius: var(--radij);
+  padding: 18px;
+}
+
+.prednost strong {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--crna);
+}
+
+.prednost span {
+  color: var(--siva);
+}
+
 /* ---------- kartice izdelkov ---------- */
 .kartice {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 20px;
 }
 
 .kartica {
+  position: relative;
   border: 1px solid var(--rob);
   border-radius: var(--radij);
   padding: 14px;
@@ -228,38 +330,64 @@ main {
   background: #ffffff;
 }
 
+.kartica:hover {
+  border-color: #b9c0c8;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
 .kartica img {
-  border-radius: 8px;
-  margin-bottom: 10px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--ozadje);
+  border-radius: 4px;
+  margin-bottom: 12px;
 }
 
 .kartica h3 {
-  margin: 4px 0;
+  margin: 6px 0;
   font-size: 1.05rem;
 }
 
 .kartica p {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: var(--siva);
   font-size: 0.92rem;
   flex: 1;
 }
 
-.cena {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--temna);
-  margin-bottom: 10px;
+.oznaka {
+  color: var(--siva);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.oznaka {
-  align-self: flex-start;
-  background: var(--svetla);
-  color: var(--primarna);
-  border-radius: 20px;
-  padding: 2px 10px;
-  font-size: 0.8rem;
-  font-weight: 600;
+.popust {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  background: var(--rdeca);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.cena {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--crna);
+  margin-bottom: 12px;
+}
+
+.cena s,
+.uvod-cena s {
+  color: var(--siva);
+  font-weight: 400;
+  font-size: 0.95rem;
+  margin-left: 6px;
 }
 
 /* ---------- storitve ---------- */
@@ -272,12 +400,12 @@ main {
 .storitev {
   border: 1px solid var(--rob);
   border-radius: var(--radij);
-  padding: 20px;
+  padding: 22px;
 }
 
 .storitev img {
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
 }
 
 .storitev h3 {
@@ -285,14 +413,14 @@ main {
 }
 
 .storitev p {
-  margin: 0;
+  margin: 0 0 10px;
   color: var(--siva);
 }
 
 /* ---------- stran izdelki ---------- */
 .izdelki-postavitev {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 230px 1fr;
   gap: 28px;
   align-items: start;
 }
@@ -301,28 +429,28 @@ main {
   border: 1px solid var(--rob);
   border-radius: var(--radij);
   padding: 18px;
-  background: var(--svetla);
 }
 
 .filtri h2 {
   margin: 0 0 8px;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
 }
 
 .filtri fieldset {
   border: none;
-  padding: 0;
-  margin: 0 0 16px;
+  border-top: 1px solid var(--rob);
+  padding: 12px 0 0;
+  margin: 0 0 14px;
 }
 
 .filtri legend {
   font-weight: 700;
-  margin-bottom: 6px;
+  padding-right: 6px;
 }
 
 .filtri label {
   display: block;
-  margin: 4px 0;
+  margin: 5px 0;
 }
 
 .vrstica-nad-izdelki {
@@ -345,7 +473,7 @@ main {
 .okvir {
   border: 1px solid var(--rob);
   border-radius: var(--radij);
-  padding: 22px;
+  padding: 24px;
   background: #ffffff;
 }
 
@@ -364,9 +492,16 @@ main {
 .obrazec textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--rob);
-  border-radius: 8px;
+  border: 1px solid #c4cad1;
+  border-radius: var(--radij);
   font: inherit;
+}
+
+.obrazec input:focus,
+.obrazec select:focus,
+.obrazec textarea:focus {
+  outline: 2px solid var(--modra);
+  outline-offset: 0;
 }
 
 .obrazec textarea {
@@ -401,9 +536,9 @@ main {
   margin-bottom: 20px;
   padding: 14px 18px;
   border-radius: var(--radij);
-  background: #e7f6ec;
-  border: 1px solid #9fd3ae;
-  color: #1b5e33;
+  background: #e9f6ee;
+  border: 1px solid #a8d8b9;
+  color: #1a5c34;
 }
 
 .obvestilo:target {
@@ -427,6 +562,7 @@ main {
 .cenik th:last-child {
   text-align: right;
   white-space: nowrap;
+  font-weight: 600;
 }
 
 .desni-stolpec {
@@ -453,15 +589,11 @@ main {
 .casovnica {
   list-style: none;
   padding: 0;
-  border-left: 4px solid var(--poudarek);
+  border-left: 3px solid var(--modra);
 }
 
 .casovnica li {
   padding: 6px 0 14px 18px;
-}
-
-.casovnica strong {
-  color: var(--primarna);
 }
 
 .stevilke {
@@ -472,28 +604,28 @@ main {
 }
 
 .stevilka {
-  background: var(--svetla);
+  background: var(--ozadje);
   border-radius: var(--radij);
-  padding: 20px;
+  padding: 22px;
 }
 
 .stevilka span {
   display: block;
   font-size: 2rem;
   font-weight: 800;
-  color: var(--poudarek);
+  color: var(--crna);
 }
 
 /* ---------- noga ---------- */
 .noga {
-  background: var(--temna);
-  color: #d6dde7;
+  background: var(--crna);
+  color: #b6bec7;
 }
 
 .noga-vsebina {
-  max-width: 1100px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 32px 20px 12px;
+  padding: 36px 20px 14px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
@@ -502,7 +634,7 @@ main {
 .noga h3 {
   color: #ffffff;
   font-size: 1rem;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
 
 .noga p {
@@ -511,18 +643,23 @@ main {
 }
 
 .noga a {
-  color: #d6dde7;
+  color: #b6bec7;
 }
 
 .noga-spodaj {
   text-align: center;
   font-size: 0.85rem;
-  padding: 14px 20px 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 14px 20px 22px;
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 /* ---------- prilagoditev za telefone ---------- */
-@media (max-width: 800px) {
+@media (max-width: 860px) {
+  .info-vsebina span:not(:first-child) {
+    display: none;
+  }
+
   .glava-vsebina {
     flex-wrap: wrap;
   }
@@ -531,6 +668,10 @@ main {
     order: 3;
     max-width: none;
     flex-basis: 100%;
+  }
+
+  .uvod {
+    padding: 24px;
   }
 
   .uvod,
@@ -542,6 +683,7 @@ main {
     grid-template-columns: 1fr;
   }
 
+  .prednosti,
   .noga-vsebina {
     grid-template-columns: 1fr 1fr;
   }

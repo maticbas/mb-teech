@@ -10,12 +10,21 @@
 </head>
 <body>
 
+  <!-- zgornja informacijska vrstica -->
+  <div class="info-vrstica">
+    <div class="info-vsebina">
+      <span>Brezplačna dostava za nakupe nad 50 €</span>
+      <span>Diagnostika v 24 urah</span>
+      <span>Pokličite nas: 02 123 45 67</span>
+    </div>
+  </div>
+
   <!-- glava strani -->
   <header class="glava">
     <div class="glava-vsebina">
       <a class="logotip" href="index.html">
         <img src="slike/logo.svg" alt="Logotip MB Tech">
-        MB Tech
+        <span>MB <strong>Tech</strong></span>
       </a>
       <form class="iskalnik" action="izdelki.html" method="get">
         <input type="search" name="isci" placeholder="Išči izdelke ..." aria-label="Iskanje izdelkov">
@@ -37,58 +46,80 @@
   </nav>
 
   <main>
-    <!-- uvodni del -->
+    <!-- uvodni del: izpostavljen izdelek -->
     <section class="uvod">
-      <img src="slike/trgovina.svg" alt="Ilustracija prenosnika, računalnika in orodja za popravila">
       <div>
-        <h1>Računalniška oprema in servis v Mariboru</h1>
-        <p>V MB Tech na enem mestu kupite nov prenosnik, računalnik ali telefon, popravite staro
-          napravo in dobite iskren nasvet – brez dolgega čakanja in brez skritih stroškov.</p>
+        <p class="nadnaslov">Novo v trgovini</p>
+        <h1>MacBook Air z M5 je prispel</h1>
+        <p>Zdaj v trgovini MB Tech v Mariboru – z brezplačno nastavitvijo in prenosom podatkov s
+          starega računalnika. Za študente pripravimo tudi ugoden paket z zaščitnim ovitkom.</p>
+        <p class="uvod-cena">od <strong>1.249,00 €</strong> <s>1.299,00 €</s></p>
         <div class="uvod-gumbi">
-          <a class="gumb gumb-glavni" href="izdelki.html">Oglej si izdelke</a>
+          <a class="gumb gumb-glavni" href="izdelki.html">Oglej si ponudbo</a>
           <a class="gumb" href="servis.html">Naroči servis</a>
         </div>
       </div>
+      <img src="slike/macbook-air.jpg" alt="Apple MacBook Air 13 palcev" onerror="this.onerror=null;this.src='slike/trgovina.svg'">
+    </section>
+
+    <!-- znamke -->
+    <section class="znamke" aria-label="Znamke v ponudbi">
+      <span>Apple</span><span>Samsung</span><span>Lenovo</span><span>HP</span><span>Asus</span><span>Logitech</span>
     </section>
 
     <!-- priljubljeni izdelki -->
     <section class="razdelek">
-      <h2>Priljubljeni izdelki</h2>
+      <div class="naslov-vrstica">
+        <h2>Priljubljeni izdelki</h2>
+        <a href="izdelki.html">Vsi izdelki →</a>
+      </div>
       <div class="kartice">
         <article class="kartica">
-          <img src="slike/prenosnik.svg" alt="Prenosni računalnik">
+          <span class="popust">−50 €</span>
+          <img src="slike/macbook-air.jpg" alt="Apple MacBook Air 13 palcev" onerror="this.onerror=null;this.src='slike/prenosnik.svg'">
           <span class="oznaka">Prenosniki</span>
-          <h3>Prenosnik 15,6" za študente</h3>
-          <p>Procesor Intel Core i5, 16 GB RAM in 512 GB SSD. Lahek in dovolj zmogljiv za predavanja in seminarske naloge.</p>
-          <div class="cena">699,00 €</div>
+          <h3>Apple MacBook Air 13″ (M5)</h3>
+          <p>Čip M5, zaslon 13,6″ Liquid Retina in 512 GB SSD. Tanek in lahek – idealen za študij.</p>
+          <div class="cena">1.249,00 € <s>1.299,00 €</s></div>
           <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
         </article>
         <article class="kartica">
-          <img src="slike/racunalnik.svg" alt="Namizni računalnik">
-          <span class="oznaka">Računalniki</span>
-          <h3>Računalnik MB Tech po meri</h3>
-          <p>Sestavimo ga v naši delavnici glede na namen: igre, montaža videa ali pisarniško delo.</p>
-          <div class="cena">od 899,00 €</div>
+          <img src="slike/macbook-pro.jpg" alt="Apple MacBook Pro 14 palcev" onerror="this.onerror=null;this.src='slike/prenosnik.svg'">
+          <span class="oznaka">Prenosniki</span>
+          <h3>Apple MacBook Pro 14″ (M5)</h3>
+          <p>Čip M5, zaslon 14,2″ Liquid Retina XDR in 512 GB SSD za zahtevnejše delo.</p>
+          <div class="cena">1.899,00 €</div>
           <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
         </article>
         <article class="kartica">
-          <img src="slike/telefon.svg" alt="Pametni telefon">
+          <img src="slike/iphone-17.jpg" alt="Apple iPhone 17" onerror="this.onerror=null;this.src='slike/telefon.svg'">
           <span class="oznaka">Telefoni</span>
-          <h3>Pametni telefon 128 GB</h3>
-          <p>Zaslon 6,5", dvojna kamera in baterija, ki zdrži cel dan.</p>
-          <div class="cena">329,00 €</div>
+          <h3>Apple iPhone 17, 256 GB</h3>
+          <p>Čip A19 in 6,3-palčni zaslon. Najboljše razmerje med ceno in zmogljivostjo.</p>
+          <div class="cena">979,00 €</div>
           <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
         </article>
         <article class="kartica">
-          <img src="slike/monitor.svg" alt="Računalniški monitor">
-          <span class="oznaka">Dodatna oprema</span>
-          <h3>Monitor 27" QHD</h3>
-          <p>Ostra slika za delo in igre, nastavljiva višina in priključek USB-C.</p>
-          <div class="cena">249,00 €</div>
+          <span class="popust">Novo</span>
+          <img src="slike/iphone-18-pro.jpg" alt="Apple iPhone 18 Pro" onerror="this.onerror=null;this.src='slike/telefon.svg'">
+          <span class="oznaka">Telefoni</span>
+          <h3>Apple iPhone 18 Pro, 256 GB</h3>
+          <p>Čip A20 Pro in trojna kamera za fotografije in video v profesionalni kakovosti.</p>
+          <div class="cena">1.379,00 €</div>
           <a class="gumb gumb-majhen" href="kontakt.html">Povprašaj</a>
         </article>
       </div>
-      <p><a href="izdelki.html">Vsi izdelki →</a></p>
+    </section>
+
+    <!-- zakaj MB Tech -->
+    <section class="razdelek">
+      <h2>Zakaj kupiti pri nas</h2>
+      <div class="prednosti">
+        <div class="prednost"><strong>24 h</strong><span>diagnostika okvare</span></div>
+        <div class="prednost"><strong>12 mesecev</strong><span>garancije na popravila</span></div>
+        <div class="prednost"><strong>0 €</strong><span>dostava nad 50 €</span></div>
+        <div class="prednost"><strong>osebno</strong><span>svetovanje v trgovini</span></div>
+      </div>
     </section>
 
     <!-- storitve -->
@@ -98,20 +129,22 @@
         <article class="storitev">
           <img src="slike/ikona-popravila.svg" alt="">
           <h3>Popravila</h3>
-          <p>Menjava zaslonov in baterij, čiščenje in odstranjevanje virusov. Diagnostiko opravimo v 24 urah.</p>
+          <p>Menjava zaslonov in baterij za MacBook in iPhone, čiščenje ter odstranjevanje virusov.</p>
+          <a href="servis.html">Cenik in naročilo →</a>
         </article>
         <article class="storitev">
           <img src="slike/ikona-sestava.svg" alt="">
           <h3>Sestava po meri</h3>
           <p>Povejte nam, za kaj boste računalnik uporabljali, in sestavili ga bomo v okviru vašega proračuna.</p>
+          <a href="kontakt.html">Pošlji povpraševanje →</a>
         </article>
         <article class="storitev">
           <img src="slike/ikona-svetovanje.svg" alt="">
-          <h3>Svetovanje</h3>
-          <p>Pomagamo pri izbiri opreme za študij, domačo pisarno ali podjetje – osebno ali po telefonu.</p>
+          <h3>Prenos podatkov</h3>
+          <p>Ob nakupu novega računalnika ali telefona vam prenesemo podatke s starega – brezplačno.</p>
+          <a href="o-nas.html">Več o nas →</a>
         </article>
       </div>
-      <p><a class="gumb gumb-glavni" href="servis.html">Naroči servis</a></p>
     </section>
   </main>
 
